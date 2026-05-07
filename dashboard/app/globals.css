@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    color-scheme: dark;
+}
+
+html,
+body {
+    background: #0b0d12;
+    color: #e6e8eb;
+}
+
+.mono {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+pre.code {
+    background: #0e1117;
+    border: 1px solid #1f2733;
+    border-radius: 8px;
+    padding: 12px 16px;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.55;
+}

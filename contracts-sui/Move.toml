@@ -1,0 +1,14 @@
+[package]
+name = "security_lab"
+edition = "2024.beta"
+version = "0.0.1"
+license = "MIT"
+
+[dependencies]
+Sui = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "framework/testnet" }
+
+[addresses]
+security_lab = "0x0"
+
+[dev-addresses]
+security_lab = "0x0"

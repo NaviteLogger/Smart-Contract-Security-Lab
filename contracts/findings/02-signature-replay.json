@@ -1,0 +1,1207 @@
+{
+  "success": true,
+  "error": null,
+  "results": {
+    "detectors": [
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "claim",
+            "source_mapping": {
+              "start": 801,
+              "length": 369,
+              "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+              "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+              "filename_short": "src/02-signature-replay/Vulnerable.sol",
+              "is_dependency": false,
+              "lines": [
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29
+              ],
+              "starting_column": 5,
+              "ending_column": 6
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "VulnerableTokenGift",
+                "source_mapping": {
+                  "start": 563,
+                  "length": 644,
+                  "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+                  "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+                  "filename_short": "src/02-signature-replay/Vulnerable.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30,
+                    31,
+                    32
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              },
+              "signature": "claim(address,uint256,bytes)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "(ok,None) = to.call{value: amount}()",
+            "source_mapping": {
+              "start": 1084,
+              "length": 39,
+              "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+              "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+              "filename_short": "src/02-signature-replay/Vulnerable.sol",
+              "is_dependency": false,
+              "lines": [
+                27
+              ],
+              "starting_column": 9,
+              "ending_column": 48
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "claim",
+                "source_mapping": {
+                  "start": 801,
+                  "length": 369,
+                  "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+                  "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+                  "filename_short": "src/02-signature-replay/Vulnerable.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "VulnerableTokenGift",
+                    "source_mapping": {
+                      "start": 563,
+                      "length": 644,
+                      "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+                      "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+                      "filename_short": "src/02-signature-replay/Vulnerable.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20,
+                        21,
+                        22,
+                        23,
+                        24,
+                        25,
+                        26,
+                        27,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "claim(address,uint256,bytes)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "VulnerableTokenGift.claim(address,uint256,bytes) (src/02-signature-replay/Vulnerable.sol#22-29) sends eth to arbitrary user\n\tDangerous calls:\n\t- (ok,None) = to.call{value: amount}() (src/02-signature-replay/Vulnerable.sol#27)\n",
+        "markdown": "[VulnerableTokenGift.claim(address,uint256,bytes)](src/02-signature-replay/Vulnerable.sol#L22-L29) sends eth to arbitrary user\n\tDangerous calls:\n\t- [(ok,None) = to.call{value: amount}()](src/02-signature-replay/Vulnerable.sol#L27)\n",
+        "first_markdown_element": "src/02-signature-replay/Vulnerable.sol#L22-L29",
+        "id": "c4865e480e31ba5a29b4615a8d6a9efac632c0b6a3ad36aba2dcda1d60cc98d5",
+        "check": "arbitrary-send-eth",
+        "impact": "High",
+        "confidence": "Medium"
+      },
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "claim",
+            "source_mapping": {
+              "start": 772,
+              "length": 527,
+              "filename_relative": "src/02-signature-replay/Fixed.sol",
+              "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+              "filename_short": "src/02-signature-replay/Fixed.sol",
+              "is_dependency": false,
+              "lines": [
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34
+              ],
+              "starting_column": 5,
+              "ending_column": 6
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "FixedTokenGift",
+                "source_mapping": {
+                  "start": 492,
+                  "length": 844,
+                  "filename_relative": "src/02-signature-replay/Fixed.sol",
+                  "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+                  "filename_short": "src/02-signature-replay/Fixed.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30,
+                    31,
+                    32,
+                    33,
+                    34,
+                    35,
+                    36,
+                    37
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              },
+              "signature": "claim(address,uint256,uint256,bytes)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "(ok,None) = to.call{value: amount}()",
+            "source_mapping": {
+              "start": 1213,
+              "length": 39,
+              "filename_relative": "src/02-signature-replay/Fixed.sol",
+              "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+              "filename_short": "src/02-signature-replay/Fixed.sol",
+              "is_dependency": false,
+              "lines": [
+                32
+              ],
+              "starting_column": 9,
+              "ending_column": 48
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "claim",
+                "source_mapping": {
+                  "start": 772,
+                  "length": 527,
+                  "filename_relative": "src/02-signature-replay/Fixed.sol",
+                  "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+                  "filename_short": "src/02-signature-replay/Fixed.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30,
+                    31,
+                    32,
+                    33,
+                    34
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "FixedTokenGift",
+                    "source_mapping": {
+                      "start": 492,
+                      "length": 844,
+                      "filename_relative": "src/02-signature-replay/Fixed.sol",
+                      "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+                      "filename_short": "src/02-signature-replay/Fixed.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20,
+                        21,
+                        22,
+                        23,
+                        24,
+                        25,
+                        26,
+                        27,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32,
+                        33,
+                        34,
+                        35,
+                        36,
+                        37
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "claim(address,uint256,uint256,bytes)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "FixedTokenGift.claim(address,uint256,uint256,bytes) (src/02-signature-replay/Fixed.sol#22-34) sends eth to arbitrary user\n\tDangerous calls:\n\t- (ok,None) = to.call{value: amount}() (src/02-signature-replay/Fixed.sol#32)\n",
+        "markdown": "[FixedTokenGift.claim(address,uint256,uint256,bytes)](src/02-signature-replay/Fixed.sol#L22-L34) sends eth to arbitrary user\n\tDangerous calls:\n\t- [(ok,None) = to.call{value: amount}()](src/02-signature-replay/Fixed.sol#L32)\n",
+        "first_markdown_element": "src/02-signature-replay/Fixed.sol#L22-L34",
+        "id": "f6c1be767116ae91f3580deddc9c0fc38bcaba2ae3e23356a716bec0dbb1a60d",
+        "check": "arbitrary-send-eth",
+        "impact": "High",
+        "confidence": "Medium"
+      },
+      {
+        "elements": [
+          {
+            "type": "variable",
+            "name": "signer_",
+            "source_mapping": {
+              "start": 737,
+              "length": 15,
+              "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+              "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+              "filename_short": "src/02-signature-replay/Vulnerable.sol",
+              "is_dependency": false,
+              "lines": [
+                18
+              ],
+              "starting_column": 17,
+              "ending_column": 32
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "constructor",
+                "source_mapping": {
+                  "start": 725,
+                  "length": 70,
+                  "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+                  "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+                  "filename_short": "src/02-signature-replay/Vulnerable.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    18,
+                    19,
+                    20
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "VulnerableTokenGift",
+                    "source_mapping": {
+                      "start": 563,
+                      "length": 644,
+                      "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+                      "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+                      "filename_short": "src/02-signature-replay/Vulnerable.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20,
+                        21,
+                        22,
+                        23,
+                        24,
+                        25,
+                        26,
+                        27,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "constructor(address)"
+                }
+              }
+            }
+          },
+          {
+            "type": "node",
+            "name": "signer = signer_",
+            "source_mapping": {
+              "start": 772,
+              "length": 16,
+              "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+              "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+              "filename_short": "src/02-signature-replay/Vulnerable.sol",
+              "is_dependency": false,
+              "lines": [
+                19
+              ],
+              "starting_column": 9,
+              "ending_column": 25
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "constructor",
+                "source_mapping": {
+                  "start": 725,
+                  "length": 70,
+                  "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+                  "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+                  "filename_short": "src/02-signature-replay/Vulnerable.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    18,
+                    19,
+                    20
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "VulnerableTokenGift",
+                    "source_mapping": {
+                      "start": 563,
+                      "length": 644,
+                      "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+                      "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+                      "filename_short": "src/02-signature-replay/Vulnerable.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20,
+                        21,
+                        22,
+                        23,
+                        24,
+                        25,
+                        26,
+                        27,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "constructor(address)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "VulnerableTokenGift.constructor(address).signer_ (src/02-signature-replay/Vulnerable.sol#18) lacks a zero-check on :\n\t\t- signer = signer_ (src/02-signature-replay/Vulnerable.sol#19)\n",
+        "markdown": "[VulnerableTokenGift.constructor(address).signer_](src/02-signature-replay/Vulnerable.sol#L18) lacks a zero-check on :\n\t\t- [signer = signer_](src/02-signature-replay/Vulnerable.sol#L19)\n",
+        "first_markdown_element": "src/02-signature-replay/Vulnerable.sol#L18",
+        "id": "4ed3bf104162eacca75e91f9c1f2f3d212543e7f6f19ced8ad7ae48f1f8c3e0c",
+        "check": "missing-zero-check",
+        "impact": "Low",
+        "confidence": "Medium"
+      },
+      {
+        "elements": [
+          {
+            "type": "variable",
+            "name": "to",
+            "source_mapping": {
+              "start": 816,
+              "length": 10,
+              "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+              "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+              "filename_short": "src/02-signature-replay/Vulnerable.sol",
+              "is_dependency": false,
+              "lines": [
+                22
+              ],
+              "starting_column": 20,
+              "ending_column": 30
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "claim",
+                "source_mapping": {
+                  "start": 801,
+                  "length": 369,
+                  "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+                  "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+                  "filename_short": "src/02-signature-replay/Vulnerable.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "VulnerableTokenGift",
+                    "source_mapping": {
+                      "start": 563,
+                      "length": 644,
+                      "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+                      "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+                      "filename_short": "src/02-signature-replay/Vulnerable.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20,
+                        21,
+                        22,
+                        23,
+                        24,
+                        25,
+                        26,
+                        27,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "claim(address,uint256,bytes)"
+                }
+              }
+            }
+          },
+          {
+            "type": "node",
+            "name": "(ok,None) = to.call{value: amount}()",
+            "source_mapping": {
+              "start": 1084,
+              "length": 39,
+              "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+              "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+              "filename_short": "src/02-signature-replay/Vulnerable.sol",
+              "is_dependency": false,
+              "lines": [
+                27
+              ],
+              "starting_column": 9,
+              "ending_column": 48
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "claim",
+                "source_mapping": {
+                  "start": 801,
+                  "length": 369,
+                  "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+                  "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+                  "filename_short": "src/02-signature-replay/Vulnerable.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "VulnerableTokenGift",
+                    "source_mapping": {
+                      "start": 563,
+                      "length": 644,
+                      "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+                      "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+                      "filename_short": "src/02-signature-replay/Vulnerable.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20,
+                        21,
+                        22,
+                        23,
+                        24,
+                        25,
+                        26,
+                        27,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "claim(address,uint256,bytes)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "VulnerableTokenGift.claim(address,uint256,bytes).to (src/02-signature-replay/Vulnerable.sol#22) lacks a zero-check on :\n\t\t- (ok,None) = to.call{value: amount}() (src/02-signature-replay/Vulnerable.sol#27)\n",
+        "markdown": "[VulnerableTokenGift.claim(address,uint256,bytes).to](src/02-signature-replay/Vulnerable.sol#L22) lacks a zero-check on :\n\t\t- [(ok,None) = to.call{value: amount}()](src/02-signature-replay/Vulnerable.sol#L27)\n",
+        "first_markdown_element": "src/02-signature-replay/Vulnerable.sol#L22",
+        "id": "c0e37a061ca922fe08a96f17628a1bcf74e0f09641675bbc0d49e2839758e515",
+        "check": "missing-zero-check",
+        "impact": "Low",
+        "confidence": "Medium"
+      },
+      {
+        "elements": [
+          {
+            "type": "variable",
+            "name": "signer_",
+            "source_mapping": {
+              "start": 708,
+              "length": 15,
+              "filename_relative": "src/02-signature-replay/Fixed.sol",
+              "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+              "filename_short": "src/02-signature-replay/Fixed.sol",
+              "is_dependency": false,
+              "lines": [
+                18
+              ],
+              "starting_column": 17,
+              "ending_column": 32
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "constructor",
+                "source_mapping": {
+                  "start": 696,
+                  "length": 70,
+                  "filename_relative": "src/02-signature-replay/Fixed.sol",
+                  "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+                  "filename_short": "src/02-signature-replay/Fixed.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    18,
+                    19,
+                    20
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "FixedTokenGift",
+                    "source_mapping": {
+                      "start": 492,
+                      "length": 844,
+                      "filename_relative": "src/02-signature-replay/Fixed.sol",
+                      "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+                      "filename_short": "src/02-signature-replay/Fixed.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20,
+                        21,
+                        22,
+                        23,
+                        24,
+                        25,
+                        26,
+                        27,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32,
+                        33,
+                        34,
+                        35,
+                        36,
+                        37
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "constructor(address)"
+                }
+              }
+            }
+          },
+          {
+            "type": "node",
+            "name": "signer = signer_",
+            "source_mapping": {
+              "start": 743,
+              "length": 16,
+              "filename_relative": "src/02-signature-replay/Fixed.sol",
+              "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+              "filename_short": "src/02-signature-replay/Fixed.sol",
+              "is_dependency": false,
+              "lines": [
+                19
+              ],
+              "starting_column": 9,
+              "ending_column": 25
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "constructor",
+                "source_mapping": {
+                  "start": 696,
+                  "length": 70,
+                  "filename_relative": "src/02-signature-replay/Fixed.sol",
+                  "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+                  "filename_short": "src/02-signature-replay/Fixed.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    18,
+                    19,
+                    20
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "FixedTokenGift",
+                    "source_mapping": {
+                      "start": 492,
+                      "length": 844,
+                      "filename_relative": "src/02-signature-replay/Fixed.sol",
+                      "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+                      "filename_short": "src/02-signature-replay/Fixed.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20,
+                        21,
+                        22,
+                        23,
+                        24,
+                        25,
+                        26,
+                        27,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32,
+                        33,
+                        34,
+                        35,
+                        36,
+                        37
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "constructor(address)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "FixedTokenGift.constructor(address).signer_ (src/02-signature-replay/Fixed.sol#18) lacks a zero-check on :\n\t\t- signer = signer_ (src/02-signature-replay/Fixed.sol#19)\n",
+        "markdown": "[FixedTokenGift.constructor(address).signer_](src/02-signature-replay/Fixed.sol#L18) lacks a zero-check on :\n\t\t- [signer = signer_](src/02-signature-replay/Fixed.sol#L19)\n",
+        "first_markdown_element": "src/02-signature-replay/Fixed.sol#L18",
+        "id": "e184f6135061f7d3dbeeb2ae6379d8e76cc116ebf41cd6dd6a38ec009b91d6d1",
+        "check": "missing-zero-check",
+        "impact": "Low",
+        "confidence": "Medium"
+      },
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "claim",
+            "source_mapping": {
+              "start": 801,
+              "length": 369,
+              "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+              "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+              "filename_short": "src/02-signature-replay/Vulnerable.sol",
+              "is_dependency": false,
+              "lines": [
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29
+              ],
+              "starting_column": 5,
+              "ending_column": 6
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "VulnerableTokenGift",
+                "source_mapping": {
+                  "start": 563,
+                  "length": 644,
+                  "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+                  "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+                  "filename_short": "src/02-signature-replay/Vulnerable.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30,
+                    31,
+                    32
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              },
+              "signature": "claim(address,uint256,bytes)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "(ok,None) = to.call{value: amount}()",
+            "source_mapping": {
+              "start": 1084,
+              "length": 39,
+              "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+              "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+              "filename_short": "src/02-signature-replay/Vulnerable.sol",
+              "is_dependency": false,
+              "lines": [
+                27
+              ],
+              "starting_column": 9,
+              "ending_column": 48
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "claim",
+                "source_mapping": {
+                  "start": 801,
+                  "length": 369,
+                  "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+                  "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+                  "filename_short": "src/02-signature-replay/Vulnerable.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "VulnerableTokenGift",
+                    "source_mapping": {
+                      "start": 563,
+                      "length": 644,
+                      "filename_relative": "src/02-signature-replay/Vulnerable.sol",
+                      "filename_absolute": "/workspace/contracts/src/02-signature-replay/Vulnerable.sol",
+                      "filename_short": "src/02-signature-replay/Vulnerable.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20,
+                        21,
+                        22,
+                        23,
+                        24,
+                        25,
+                        26,
+                        27,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "claim(address,uint256,bytes)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "Low level call in VulnerableTokenGift.claim(address,uint256,bytes) (src/02-signature-replay/Vulnerable.sol#22-29):\n\t- (ok,None) = to.call{value: amount}() (src/02-signature-replay/Vulnerable.sol#27)\n",
+        "markdown": "Low level call in [VulnerableTokenGift.claim(address,uint256,bytes)](src/02-signature-replay/Vulnerable.sol#L22-L29):\n\t- [(ok,None) = to.call{value: amount}()](src/02-signature-replay/Vulnerable.sol#L27)\n",
+        "first_markdown_element": "src/02-signature-replay/Vulnerable.sol#L22-L29",
+        "id": "43c653531770586f4fb80adc74eae2697bcf5739861a8bd7bc56c4607d818c17",
+        "check": "low-level-calls",
+        "impact": "Informational",
+        "confidence": "High"
+      },
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "claim",
+            "source_mapping": {
+              "start": 772,
+              "length": 527,
+              "filename_relative": "src/02-signature-replay/Fixed.sol",
+              "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+              "filename_short": "src/02-signature-replay/Fixed.sol",
+              "is_dependency": false,
+              "lines": [
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34
+              ],
+              "starting_column": 5,
+              "ending_column": 6
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "FixedTokenGift",
+                "source_mapping": {
+                  "start": 492,
+                  "length": 844,
+                  "filename_relative": "src/02-signature-replay/Fixed.sol",
+                  "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+                  "filename_short": "src/02-signature-replay/Fixed.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30,
+                    31,
+                    32,
+                    33,
+                    34,
+                    35,
+                    36,
+                    37
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              },
+              "signature": "claim(address,uint256,uint256,bytes)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "(ok,None) = to.call{value: amount}()",
+            "source_mapping": {
+              "start": 1213,
+              "length": 39,
+              "filename_relative": "src/02-signature-replay/Fixed.sol",
+              "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+              "filename_short": "src/02-signature-replay/Fixed.sol",
+              "is_dependency": false,
+              "lines": [
+                32
+              ],
+              "starting_column": 9,
+              "ending_column": 48
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "claim",
+                "source_mapping": {
+                  "start": 772,
+                  "length": 527,
+                  "filename_relative": "src/02-signature-replay/Fixed.sol",
+                  "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+                  "filename_short": "src/02-signature-replay/Fixed.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30,
+                    31,
+                    32,
+                    33,
+                    34
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "FixedTokenGift",
+                    "source_mapping": {
+                      "start": 492,
+                      "length": 844,
+                      "filename_relative": "src/02-signature-replay/Fixed.sol",
+                      "filename_absolute": "/workspace/contracts/src/02-signature-replay/Fixed.sol",
+                      "filename_short": "src/02-signature-replay/Fixed.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20,
+                        21,
+                        22,
+                        23,
+                        24,
+                        25,
+                        26,
+                        27,
+                        28,
+                        29,
+                        30,
+                        31,
+                        32,
+                        33,
+                        34,
+                        35,
+                        36,
+                        37
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "claim(address,uint256,uint256,bytes)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "Low level call in FixedTokenGift.claim(address,uint256,uint256,bytes) (src/02-signature-replay/Fixed.sol#22-34):\n\t- (ok,None) = to.call{value: amount}() (src/02-signature-replay/Fixed.sol#32)\n",
+        "markdown": "Low level call in [FixedTokenGift.claim(address,uint256,uint256,bytes)](src/02-signature-replay/Fixed.sol#L22-L34):\n\t- [(ok,None) = to.call{value: amount}()](src/02-signature-replay/Fixed.sol#L32)\n",
+        "first_markdown_element": "src/02-signature-replay/Fixed.sol#L22-L34",
+        "id": "7a2f12fd46f82bbcc848aad5f0235b8c5db6e9e4b2292f4b381b6818b4b38e06",
+        "check": "low-level-calls",
+        "impact": "Informational",
+        "confidence": "High"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+'forge clean' running (wd: /workspace/contracts)
+'forge config --json' running
+'forge build --build-info src/01-reentrancy' running (wd: /workspace/contracts)
+
+Detector: reentrancy-eth
+Reentrancy in VulnerableVault.withdraw(uint256) (src/01-reentrancy/Vulnerable.sol#14-25):
+	External calls:
+	- (ok,None) = msg.sender.call{value: amount}() (src/01-reentrancy/Vulnerable.sol#17)
+	State variables written after the call(s):
+	- balances[msg.sender] -= amount (src/01-reentrancy/Vulnerable.sol#23)
+	VulnerableVault.balances (src/01-reentrancy/Vulnerable.sol#8) can be used in cross function reentrancies:
+	- VulnerableVault.balances (src/01-reentrancy/Vulnerable.sol#8)
+	- VulnerableVault.deposit() (src/01-reentrancy/Vulnerable.sol#10-12)
+	- VulnerableVault.withdraw(uint256) (src/01-reentrancy/Vulnerable.sol#14-25)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1
+
+Detector: low-level-calls
+Low level call in FixedVault.withdraw(uint256) (src/01-reentrancy/Fixed.sol#17-24):
+	- (ok,None) = msg.sender.call{value: amount}() (src/01-reentrancy/Fixed.sol#22)
+Low level call in VulnerableVault.withdraw(uint256) (src/01-reentrancy/Vulnerable.sol#14-25):
+	- (ok,None) = msg.sender.call{value: amount}() (src/01-reentrancy/Vulnerable.sol#17)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+src/01-reentrancy analyzed (4 contracts with 101 detectors), 3 result(s) found

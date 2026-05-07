@@ -1,0 +1,32 @@
+'forge clean' running (wd: /workspace/contracts)
+'forge config --json' running
+'forge build --build-info src/03-access-control' running (wd: /workspace/contracts)
+
+Detector: arbitrary-send-eth
+VulnerableTreasury.withdraw(address,uint256) (src/03-access-control/Vulnerable.sol#20-24) sends eth to arbitrary user
+	Dangerous calls:
+	- (ok,None) = to.call{value: amount}() (src/03-access-control/Vulnerable.sol#22)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+
+Detector: tx-origin
+VulnerableTreasury.withdraw(address,uint256) (src/03-access-control/Vulnerable.sol#20-24) uses tx.origin for authorization: require(bool,string)(tx.origin == admin,not admin) (src/03-access-control/Vulnerable.sol#21)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-usage-of-txorigin
+
+Detector: missing-zero-check
+FixedTreasury.withdraw(address,uint256).to (src/03-access-control/Fixed.sol#14) lacks a zero-check on :
+		- (ok,None) = to.call{value: amount}() (src/03-access-control/Fixed.sol#15)
+VulnerableTreasury.constructor(address).admin_ (src/03-access-control/Vulnerable.sol#12) lacks a zero-check on :
+		- admin = admin_ (src/03-access-control/Vulnerable.sol#13)
+VulnerableTreasury.setAdmin(address).newAdmin (src/03-access-control/Vulnerable.sol#16) lacks a zero-check on :
+		- admin = newAdmin (src/03-access-control/Vulnerable.sol#17)
+VulnerableTreasury.withdraw(address,uint256).to (src/03-access-control/Vulnerable.sol#20) lacks a zero-check on :
+		- (ok,None) = to.call{value: amount}() (src/03-access-control/Vulnerable.sol#22)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+
+Detector: low-level-calls
+Low level call in FixedTreasury.withdraw(address,uint256) (src/03-access-control/Fixed.sol#14-17):
+	- (ok,None) = to.call{value: amount}() (src/03-access-control/Fixed.sol#15)
+Low level call in VulnerableTreasury.withdraw(address,uint256) (src/03-access-control/Vulnerable.sol#20-24):
+	- (ok,None) = to.call{value: amount}() (src/03-access-control/Vulnerable.sol#22)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+src/03-access-control analyzed (5 contracts with 101 detectors), 8 result(s) found

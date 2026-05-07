@@ -1,0 +1,191 @@
+openapi: 3.0.3
+info:
+  title: Smart Contract Security Lab
+  version: 0.1.0
+  description: |
+    Backend for the Security Lab dashboard. Implemented as Next.js Route
+    Handlers under `/app/api`. Two surfaces:
+
+    1. **Catalog** — `/api/vulnerabilities` and
+       `/api/vulnerabilities/{slug}` serve curated metadata, source for the
+       vulnerable + fixed contracts (read live from `contracts/`), and the
+       Slither JSON output committed at `contracts/findings/`.
+    2. **PoC attestation** — `/api/poc/challenge` issues a single-use
+       nonce, the user signs an EIP-4361 SIWE message, and
+       `/api/poc/submit` verifies the signature with the `siwe` package and
+       records the submission.
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:3000
+    description: Local dev
+
+security: []
+
+paths:
+  /api/vulnerabilities:
+    get:
+      summary: List vulnerability classes (catalog)
+      operationId: listVulnerabilities
+      tags: [catalog]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/VulnerabilitySummary"}
+
+  /api/vulnerabilities/{slug}:
+    get:
+      summary: Vulnerability detail with source + Slither output
+      operationId: getVulnerability
+      tags: [catalog]
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema:
+            type: string
+            pattern: "^[0-9]{2}-[a-z][a-z0-9-]+$"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/VulnerabilityDetail"}
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /api/poc/challenge:
+    post:
+      summary: Issue a SIWE nonce for a PoC attestation
+      operationId: pocChallenge
+      tags: [poc]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [slug, address]
+              properties:
+                slug: {type: string}
+                address: {$ref: "#/components/schemas/EvmAddress"}
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [nonce]
+                properties:
+                  nonce:
+                    type: string
+                    minLength: 8
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /api/poc/submit:
+    post:
+      summary: Verify a signed SIWE message and record the PoC submission
+      operationId: pocSubmit
+      tags: [poc]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [slug, message, signature]
+              properties:
+                slug: {type: string}
+                message: {type: string}
+                signature:
+                  type: string
+                  pattern: "^0x[a-fA-F0-9]{130}$"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, slug, address]
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  slug: {type: string}
+                  address: {$ref: "#/components/schemas/EvmAddress"}
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+components:
+  responses:
+    BadRequest:
+      description: Validation failed
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+    NotFound:
+      description: Slug does not match any vulnerability
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+
+  schemas:
+    EvmAddress:
+      type: string
+      pattern: "^0x[a-fA-F0-9]{40}$"
+
+    Severity:
+      type: string
+      enum: [critical, high, medium, low]
+
+    VulnerabilitySummary:
+      type: object
+      required: [slug, title, severity, summary]
+      properties:
+        slug: {type: string}
+        title: {type: string}
+        severity: {$ref: "#/components/schemas/Severity"}
+        summary: {type: string}
+
+    VulnerabilityDetail:
+      allOf:
+        - $ref: "#/components/schemas/VulnerabilitySummary"
+        - type: object
+          required: [attack, fix, vulnerableSource, fixedSource, testFile]
+          properties:
+            attack: {type: string}
+            fix: {type: string}
+            vulnerableSource:
+              type: string
+              nullable: true
+            fixedSource:
+              type: string
+              nullable: true
+            testFile: {type: string}
+            findingsFile: {type: string}
+            findings:
+              type: object
+              additionalProperties: true
+              description: Parsed Slither JSON output for this class.
+              nullable: true
+
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: {type: string}
+
+tags:
+  - name: catalog
+    description: Static curated metadata for vulnerability classes.
+  - name: poc
+    description: PoC attestation flow (SIWE signing).

@@ -1,0 +1,29 @@
+'forge clean' running (wd: /workspace/contracts)
+'forge config --json' running
+'forge build --build-info src/02-signature-replay' running (wd: /workspace/contracts)
+
+Detector: arbitrary-send-eth
+FixedTokenGift.claim(address,uint256,uint256,bytes) (src/02-signature-replay/Fixed.sol#22-34) sends eth to arbitrary user
+	Dangerous calls:
+	- (ok,None) = to.call{value: amount}() (src/02-signature-replay/Fixed.sol#32)
+VulnerableTokenGift.claim(address,uint256,bytes) (src/02-signature-replay/Vulnerable.sol#22-29) sends eth to arbitrary user
+	Dangerous calls:
+	- (ok,None) = to.call{value: amount}() (src/02-signature-replay/Vulnerable.sol#27)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+
+Detector: missing-zero-check
+FixedTokenGift.constructor(address).signer_ (src/02-signature-replay/Fixed.sol#18) lacks a zero-check on :
+		- signer = signer_ (src/02-signature-replay/Fixed.sol#19)
+VulnerableTokenGift.constructor(address).signer_ (src/02-signature-replay/Vulnerable.sol#18) lacks a zero-check on :
+		- signer = signer_ (src/02-signature-replay/Vulnerable.sol#19)
+VulnerableTokenGift.claim(address,uint256,bytes).to (src/02-signature-replay/Vulnerable.sol#22) lacks a zero-check on :
+		- (ok,None) = to.call{value: amount}() (src/02-signature-replay/Vulnerable.sol#27)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+
+Detector: low-level-calls
+Low level call in FixedTokenGift.claim(address,uint256,uint256,bytes) (src/02-signature-replay/Fixed.sol#22-34):
+	- (ok,None) = to.call{value: amount}() (src/02-signature-replay/Fixed.sol#32)
+Low level call in VulnerableTokenGift.claim(address,uint256,bytes) (src/02-signature-replay/Vulnerable.sol#22-29):
+	- (ok,None) = to.call{value: amount}() (src/02-signature-replay/Vulnerable.sol#27)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+src/02-signature-replay analyzed (10 contracts with 101 detectors), 7 result(s) found

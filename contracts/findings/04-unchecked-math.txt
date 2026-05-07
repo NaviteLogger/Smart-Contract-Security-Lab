@@ -1,0 +1,11 @@
+'forge clean' running (wd: /workspace/contracts)
+'forge config --json' running
+'forge build --build-info src/04-unchecked-math' running (wd: /workspace/contracts)
+
+Detector: low-level-calls
+Low level call in FixedLedger.withdraw(uint256) (src/04-unchecked-math/Fixed.sol#14-18):
+	- (ok,None) = msg.sender.call{value: amount}() (src/04-unchecked-math/Fixed.sol#16)
+Low level call in VulnerableLedger.withdraw(uint256) (src/04-unchecked-math/Vulnerable.sol#16-22):
+	- (ok,None) = msg.sender.call{value: amount}() (src/04-unchecked-math/Vulnerable.sol#20)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+src/04-unchecked-math analyzed (2 contracts with 101 detectors), 2 result(s) found
