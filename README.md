@@ -11,12 +11,13 @@ system makes the entire bug class structurally impossible.
 
 ## Vulnerability classes
 
-| # | Class                              | Severity  | Why it bites                                                                 |
-| - | ---------------------------------- | --------- | ---------------------------------------------------------------------------- |
-| 1 | Reentrancy                         | critical  | External call before state update — attacker callback re-enters and drains. |
-| 2 | Signature replay                   | high      | Digest omits chain id / contract / nonce — same sig works forever.          |
-| 3 | Access control (modifier + tx.origin) | critical  | Missing `onlyOwner` + phishable `tx.origin` check.                          |
-| 4 | Unchecked math underflow           | high      | `unchecked` block re-introduces 0.7-era underflow → infinite balance.       |
+| # | Class                                 | Severity  | Why it bites                                                                          |
+| - | ------------------------------------- | --------- | ------------------------------------------------------------------------------------- |
+| 1 | Reentrancy                            | critical  | External call before state update — attacker callback re-enters and drains.           |
+| 2 | Signature replay                      | high      | Digest omits chain id / contract / nonce — same sig works forever.                    |
+| 3 | Access control (modifier + tx.origin) | critical  | Missing `onlyOwner` + phishable `tx.origin` check.                                    |
+| 4 | Unchecked math underflow              | high      | `unchecked` block re-introduces 0.7-era underflow → infinite balance.                 |
+| 5 | Oracle manipulation                   | critical  | Single-block DEX spot price → flash-loan-funded reserve skew → 1000× redemption rate. |
 
 Source for each lives at `contracts/src/<NN>-<slug>/{Vulnerable,Fixed}.sol`.
 Tests at `contracts/test/<NN>-<slug>/*.t.sol`.
@@ -25,7 +26,7 @@ Tests at `contracts/test/<NN>-<slug>/*.t.sol`.
 
 | Suite                                | Status                                              |
 | ------------------------------------ | --------------------------------------------------- |
-| `forge test` — `contracts/`          | **13/13 passing** (4 exploits + 4 fixes + fuzz)     |
+| `forge test` — `contracts/`          | **16/16 passing** (5 exploits + 5 fixes + fuzz)     |
 | `sui move test` — `contracts-sui/`   | **2/2 passing** (round-trip + overdraft abort)      |
 | `slither` — committed                | `contracts/findings/*.json`                         |
 | `npm run build` — `dashboard/`       | green                                               |

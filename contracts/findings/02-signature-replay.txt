@@ -27,3 +27,4 @@ Low level call in VulnerableTokenGift.claim(address,uint256,bytes) (src/02-signa
 	- (ok,None) = to.call{value: amount}() (src/02-signature-replay/Vulnerable.sol#27)
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
 src/02-signature-replay analyzed (10 contracts with 101 detectors), 7 result(s) found
+INFO:Slither:findings/02-signature-replay.json exists already, the overwrite is prevented

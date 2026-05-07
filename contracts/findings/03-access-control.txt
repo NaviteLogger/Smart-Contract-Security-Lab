@@ -30,3 +30,4 @@ Low level call in VulnerableTreasury.withdraw(address,uint256) (src/03-access-co
 	- (ok,None) = to.call{value: amount}() (src/03-access-control/Vulnerable.sol#22)
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
 src/03-access-control analyzed (5 contracts with 101 detectors), 8 result(s) found
+INFO:Slither:findings/03-access-control.json exists already, the overwrite is prevented

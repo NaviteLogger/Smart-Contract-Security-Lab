@@ -9,3 +9,4 @@ Low level call in VulnerableLedger.withdraw(uint256) (src/04-unchecked-math/Vuln
 	- (ok,None) = msg.sender.call{value: amount}() (src/04-unchecked-math/Vulnerable.sol#20)
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
 src/04-unchecked-math analyzed (2 contracts with 101 detectors), 2 result(s) found
+INFO:Slither:findings/04-unchecked-math.json exists already, the overwrite is prevented

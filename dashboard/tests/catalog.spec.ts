@@ -5,6 +5,7 @@ const SLUGS = [
     "02-signature-replay",
     "03-access-control",
     "04-unchecked-math",
+    "05-oracle-manipulation",
 ];
 
 test.describe("Catalog UI + API", () => {
@@ -39,7 +40,7 @@ test.describe("Catalog UI + API", () => {
         await expect(page.getByTestId("findings")).toContainText(/reentrancy-eth|reentrancy/i);
     });
 
-    test("/api/vulnerabilities returns all four classes", async ({request}) => {
+    test("/api/vulnerabilities returns all classes", async ({request}) => {
         const res = await request.get("/api/vulnerabilities");
         expect(res.ok()).toBeTruthy();
         const body = (await res.json()) as Array<{slug: string}>;

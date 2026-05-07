@@ -1,0 +1,27 @@
+'forge clean' running (wd: /workspace/contracts)
+'forge config --json' running
+'forge build --build-info src/05-oracle-manipulation' running (wd: /workspace/contracts)
+
+Detector: arbitrary-send-eth
+FixedValuator.redeem(uint256) (src/05-oracle-manipulation/Fixed.sol#25-36) sends eth to arbitrary user
+	Dangerous calls:
+	- (ok,None) = msg.sender.call{value: ethOut}() (src/05-oracle-manipulation/Fixed.sol#34)
+VulnerableValuator.redeem(uint256) (src/05-oracle-manipulation/Vulnerable.sol#41-46) sends eth to arbitrary user
+	Dangerous calls:
+	- (ok,None) = msg.sender.call{value: ethOut}() (src/05-oracle-manipulation/Vulnerable.sol#44)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+
+Detector: low-level-calls
+Low level call in FixedValuator.redeem(uint256) (src/05-oracle-manipulation/Fixed.sol#25-36):
+	- (ok,None) = msg.sender.call{value: ethOut}() (src/05-oracle-manipulation/Fixed.sol#34)
+Low level call in VulnerableValuator.redeem(uint256) (src/05-oracle-manipulation/Vulnerable.sol#41-46):
+	- (ok,None) = msg.sender.call{value: ethOut}() (src/05-oracle-manipulation/Vulnerable.sol#44)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+Detector: immutable-states
+FixedValuator.anchorPrice (src/05-oracle-manipulation/Fixed.sol#16) should be immutable 
+FixedValuator.feed (src/05-oracle-manipulation/Fixed.sol#15) should be immutable 
+FixedValuator.maxDeviationBps (src/05-oracle-manipulation/Fixed.sol#17) should be immutable 
+VulnerableValuator.feed (src/05-oracle-manipulation/Vulnerable.sol#35) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+src/05-oracle-manipulation analyzed (3 contracts with 101 detectors), 8 result(s) found

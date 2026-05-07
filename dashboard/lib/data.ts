@@ -73,6 +73,20 @@ export const VULNERABILITIES: Vulnerability[] = [
         testFile: "test/04-unchecked-math/UncheckedMath.t.sol",
         findingsFile: "findings/04-unchecked-math.json",
     },
+    {
+        slug: "05-oracle-manipulation",
+        title: "Oracle manipulation (single-block spot price)",
+        severity: "critical",
+        summary:
+            "Valuation reads single-block spot price from one DEX feed; an attacker who can move reserves for one tx (flash loan) controls the price.",
+        attack:
+            "Attacker funds a flash loan, swaps into the DEX to skew reserves 1000x, calls redeem at the inflated spot price, drains the treasury, repays the loan.",
+        fix: "Bound the spot price against an anchor (Chainlink feed, multi-block TWAP) and revert when the deviation exceeds a tolerance. Anchor + spot must move together within the same block to attack — orders of magnitude harder.",
+        vulnerableSource: "src/05-oracle-manipulation/Vulnerable.sol",
+        fixedSource: "src/05-oracle-manipulation/Fixed.sol",
+        testFile: "test/05-oracle-manipulation/OracleManipulation.t.sol",
+        findingsFile: "findings/05-oracle-manipulation.json",
+    },
 ];
 
 export async function readContractFile(rel: string): Promise<string> {
